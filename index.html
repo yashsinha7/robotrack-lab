@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="An Arduino line-following robot car simulator with track uploads, five built-in courses, front sensors, and an interactive sketch editor.">
-  <title>RoboTrack Lab — Arduino robot car simulator</title>
+  <meta name="description" content="Yashwant Sinha - RoboTrack Practice Environment: an Arduino robot car simulator with five built-in tracks, front line sensors, NU40 ultrasonic obstacle detection, and an interactive sketch editor.">
+  <title>Yashwant Sinha - RoboTrack Practice Environment</title>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" defer></script>
   <script src="https://unpkg.com/mammoth@1.9.0/mammoth.browser.min.js" defer></script>
   <style>
@@ -26,7 +26,7 @@
 </head>
 <body>
   <header class="topbar">
-    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 16.5h2.5l2-7h7l2 7H20M8.5 9.5V6h7v3.5M7 17.5a1.5 1.5 0 1 0 0 .01M17 17.5a1.5 1.5 0 1 0 0 .01M10 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>RoboTrack <span style="color:#16795d;margin-left:-9px">Lab</span></div>
+    <div class="brand"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none"><path d="M4 16.5h2.5l2-7h7l2 7H20M8.5 9.5V6h7v3.5M7 17.5a1.5 1.5 0 1 0 0 .01M17 17.5a1.5 1.5 0 1 0 0 .01M10 12h4" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></span>Yashwant Sinha - RoboTrack Practice Environment</div>
     <div class="top-right"><span class="tag">ARDUINO UNO · LINE FOLLOWER</span><div class="avatar" aria-label="Student profile">YS</div></div>
   </header>
   <main class="wrap">
@@ -296,7 +296,7 @@ void loop() {
     document.getElementById('clearSerialBtn').addEventListener('click',()=>{document.getElementById('serialOutput').textContent='';serialSamples=[];drawSerialPlot()});
     editor.addEventListener('input',()=>{highlightSketch();diagnoseSketch()});editor.addEventListener('scroll',()=>{const pre=document.getElementById('codeHighlight');pre.scrollTop=editor.scrollTop;pre.scrollLeft=editor.scrollLeft});
     document.getElementById('compileCloudBtn').addEventListener('click',async()=>{window.open('https://app.arduino.cc/sketches','_blank','noopener');try{await navigator.clipboard.writeText(editor.value);toast('Sketch copied. Paste it into Arduino Cloud Editor, then select Verify to compile with the Arduino toolchain.')}catch{toast('Arduino Cloud Editor opened. Copy this sketch and select Verify there.')}});
-    document.getElementById('downloadCodeBtn').addEventListener('click',()=>{const blob=new Blob([editor.value],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='RoboTrack_Line_Follower.ino';a.click();URL.revokeObjectURL(a.href)});
+    document.getElementById('downloadCodeBtn').addEventListener('click',()=>{const blob=new Blob([editor.value],{type:'text/plain'}),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='Yashwant_Sinha_RoboTrack_Practice.ino';a.click();URL.revokeObjectURL(a.href)});
     trackSelect.addEventListener('change',()=>{activeTrack=trackSelect.value;if(activeTrack==='custom'&&(!customTrack||customTrack.length<4)){activeTrack='oval';trackSelect.value='oval';toast('Trace a course first, then select My traced track.');return}reset();buildPath();draw()});
     [['enableLeft',0],['enableCenter',1],['enableRight',2]].forEach(([id,i])=>document.getElementById(id).addEventListener('change',e=>{sensorEnabled[i]=e.target.checked;updateSensors();draw()}));
     document.getElementById('sensorPolarityToggle').addEventListener('change',e=>{sensorPolarity=e.target.checked?'blackHigh':'blackLow';updateSensors();draw();toast(sensorPolarity==='blackHigh'?'Black line now reads HIGH.':'Black line now reads LOW.')});
